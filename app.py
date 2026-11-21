@@ -149,7 +149,19 @@ T3PTS = [(lab, (q3.get(k) if isinstance(q3.get(k), (int, float)) and i < SLOT el
 T3PTS[SLOT] = (_STG[SLOT][1], T3, SIG3)
 T4PT = (T4, SIG4)  # T4 : estimation actuelle, ±1 écart-type
 pneg = lambda v, s: 0.5 * (1 + math.erf(-v / (s * math.sqrt(2))))   # P(croissance < 0), loi normale
-PNEG3, PNEG4 = pneg(T3, SIG3), pneg(T4, SIG4)
+# V3 (patch du 21/11/2026, essai e8 contrôlé) : même formule normale, mais définie sur ce que lit l'utilisateur, un
+# CHIFFRE PUBLIÉ négatif (-0,1 % ou moins, seuil -0,05) ; jauge « trimestre fort » (>= 0,4 %) à partir de la fin du
+# 3e mois seulement (avant, elle ne bat pas la fréquence historique). La loi empirique des erreurs reste en observation.
+JG = INC.get("jauges", {})
+_SR, _SF = JG.get("seuil_recul", 0.0), JG.get("seuil_fort", 0.4)
+pseuil = lambda v, s, x: 0.5 * (1 + math.erf((x - v) / (s * math.sqrt(2))))
+PNEG3, PNEG4 = pseuil(T3, SIG3, _SR), pseuil(T4, SIG4, _SR)
+LIB_RISQUE = JG.get("libelle_recul", "risque de trimestre négatif")
+try:
+    PFORT3 = (1 - pseuil(T3, SIG3, _SF)) if (JG and _off >= 3) else None
+except NameError:
+    PFORT3 = None
+FOURCH = INC.get("fourchette_trimestre_suivant", {})
 BIAIS = INC.get("biais_glissant", {})
 
 # décomposition du chiffre publié (RexNow v2) : ½ trio d'apprentissage + ½ modèle d'acquis durs
@@ -643,7 +655,10 @@ def regards_html():
 
 def svg_moments():
     """Erreur (RMSE) selon le moment du trimestre : signaux / faits / publié."""
-    cuts = [("C1", "fin du 1er mois"), ("C2", "fin du 2e mois"), ("C3", "fin du 3e mois"), ("C4", "1re estim. INSEE")]
+    # V3 (patch du 21/11/2026) : la veille de la 1re estimation remplace le jour J (coupe non ex ante : la consommation
+    # du 3e mois paraît avec le PIB) ; repli sur C4 si le backtest v3 n'est pas encore en ligne
+    cuts = [("C1", "fin du 1er mois"), ("C2", "fin du 2e mois"), ("C3", "fin du 3e mois"),
+            ("VEILLE", "veille de l'estim. INSEE") if "VEILLE" in MOM else ("C4", "1re estim. INSEE")]
     keys = [("trio", C["faint"]), ("mih", C["brass"]), ("combi", C["blue"])]
     if not all(c in MOM for c, _ in cuts):
         return ""
@@ -928,8 +943,8 @@ def page_prevision():
   <div class="verdict">
    <div class="vh"><div class="vtitle">Croissance du PIB<span>France · en volume</span></div><span class="seal">RexNow · Rexecode</span></div>
    <div class="vgrid">
-     <div class="q now"><span class="qlab">{LT}</span><div class="qval">{frn(T3)}<span class="u"> %</span></div><span class="qsub">trimestre en cours</span><span class="qrisk">risque de trimestre négatif : <b>≈ {round(100*PNEG3)} %</b></span></div>
-     <div class="q nxt"><span class="qlab">{LTN}</span><div class="qval">{frn(T4)}<span class="u"> %</span></div><span class="qsub">trimestre suivant</span><span class="qrisk">risque de trimestre négatif : <b>≈ {round(100*PNEG4)} %</b></span></div>
+     <div class="q now"><span class="qlab">{LT}</span><div class="qval">{frn(T3)}<span class="u"> %</span></div><span class="qsub">trimestre en cours</span><span class="qrisk">{LIB_RISQUE} : <b>≈ {round(100*PNEG3)} %</b></span>{f'<span class="qrisk">chance d’un trimestre fort (0,4 % ou plus) : <b>≈ {round(100*PFORT3)} %</b></span>' if PFORT3 is not None else ''}</div>
+     <div class="q nxt"><span class="qlab">{LTN}</span><div class="qval">{frn(T4)}<span class="u"> %</span></div><span class="qsub">trimestre suivant</span><span class="qrisk">{LIB_RISQUE} : <b>≈ {round(100*PNEG4)} %</b></span>{f'<span class="qrisk">huit chances sur dix entre {frn(T4 + FOURCH["q10"])} et {frn(T4 + FOURCH["q90"])} %</span>' if FOURCH else ''}</div>
    </div>
    <div class="foot">Variation par rapport au trimestre précédent (T/T−1), corrigée des variations saisonnières · mise à jour : {MAJ}</div>
   </div>
