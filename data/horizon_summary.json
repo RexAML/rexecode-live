@@ -14,18 +14,18 @@
   "COMBI": 0.256
  },
  "forecast_T3_h0": {
-  "RandomForest": 0.175,
+  "RandomForest": 0.185,
   "ElasticNet": 0.256,
   "MIDAS": 0.242,
-  "COMBI": 0.223,
-  "TRIO": 0.224,
-  "MIH": 0.221
+  "COMBI": 0.219,
+  "TRIO": 0.228,
+  "MIH": 0.21
  },
  "forecast_T4_h1": {
-  "RandomForest": 0.129,
-  "ElasticNet": 0.083,
+  "RandomForest": 0.138,
+  "ElasticNet": 0.092,
   "MIDAS": 0.271,
-  "COMBI": 0.161
+  "COMBI": 0.167
  },
  "rmse_periode": "2010-2026",
  "metriques_moments": {
@@ -195,56 +195,56 @@
  },
  "mih_coefs": [
   {
+   "var": "Acquis de consommation",
+   "coef": 0.054,
+   "sd": 0.022,
+   "dur": true
+  },
+  {
    "var": "PIB du trimestre précédent",
-   "coef": -0.053,
+   "coef": -0.051,
    "sd": 0.024,
    "dur": false
   },
   {
    "var": "Enquête : production (Banque de France), 1er mois",
-   "coef": 0.043,
+   "coef": 0.038,
    "sd": 0.024,
    "dur": false
   },
   {
    "var": "Acquis d'exportations",
-   "coef": 0.035,
+   "coef": 0.032,
    "sd": 0.023,
    "dur": true
   },
   {
-   "var": "Enquête : confiance des ménages, 1er mois",
-   "coef": 0.032,
-   "sd": 0.026,
-   "dur": false
-  },
-  {
-   "var": "Enquête : climat des services, 2e mois",
-   "coef": 0.039,
-   "sd": 0.034,
-   "dur": false
-  },
-  {
-   "var": "Enquête : production passée (industrie), 2e mois",
-   "coef": 0.035,
-   "sd": 0.031,
-   "dur": false
-  },
-  {
    "var": "Enquête : activité des services (BdF), 1er mois",
-   "coef": 0.028,
+   "coef": 0.033,
    "sd": 0.025,
    "dur": false
   },
   {
-   "var": "Acquis de production",
-   "coef": -0.015,
-   "sd": 0.023,
-   "dur": true
+   "var": "Enquête : production passée (industrie), 2e mois",
+   "coef": 0.04,
+   "sd": 0.031,
+   "dur": false
+  },
+  {
+   "var": "Enquête : climat des services, 2e mois",
+   "coef": 0.035,
+   "sd": 0.036,
+   "dur": false
+  },
+  {
+   "var": "Enquête : confiance des ménages, 1er mois",
+   "coef": 0.023,
+   "sd": 0.032,
+   "dur": false
   }
  ],
  "version": "v3",
- "coupe_apprentissage_T3": "('J', 1, 26)",
+ "coupe_apprentissage_T3": "('J', 2, 4)",
  "rmse_h1_moments": {
   "C0": 0.256,
   "H1_M1": 0.261,

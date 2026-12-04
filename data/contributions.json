@@ -1,20 +1,20 @@
 {
- "T3": 0.223,
+ "T3": 0.219,
  "base": 0.303,
- "total": 0.224,
+ "total": 0.219,
  "shap": true,
  "blocks": [
   [
    "Enquêtes de confiance",
-   -0.099
+   -0.093
   ],
   [
    "Production & consommation",
-   -0.021
+   -0.029
   ],
   [
    "Commerce extérieur",
-   -0.007
+   -0.008
   ],
   [
    "Finance & prix",
@@ -22,33 +22,33 @@
   ],
   [
    "Élan du PIB passé",
-   0.047
+   0.045
   ]
  ],
  "models": {
   "Forêt aléatoire": {
    "base": 0.301,
-   "pred": 0.175,
+   "pred": 0.185,
    "blocks": [
     [
      "Enquêtes de confiance",
-     -0.129
+     -0.11
     ],
     [
      "Production & consommation",
-     -0.017
+     -0.022
     ],
     [
      "Commerce extérieur",
-     -0.001
+     0.003
     ],
     [
      "Finance & prix",
-     0.008
+     0.004
     ],
     [
      "Élan du PIB passé",
-     0.013
+     0.007
     ]
    ]
   },
@@ -106,19 +106,19 @@
   },
   "Acquis durs": {
    "base": 0.303,
-   "pred": 0.221,
+   "pred": 0.21,
    "blocks": [
     [
      "Enquêtes de confiance",
-     -0.119
+     -0.113
     ],
     [
      "Production & consommation",
-     -0.037
+     -0.051
     ],
     [
      "Commerce extérieur",
-     -0.015
+     -0.017
     ],
     [
      "Finance & prix",
@@ -126,30 +126,30 @@
     ],
     [
      "Élan du PIB passé",
-     0.089
+     0.087
     ]
    ]
   }
  },
  "poids_mih": 0.5,
- "trio": 0.224,
- "mih": 0.221,
+ "trio": 0.228,
+ "mih": 0.21,
  "acquis": {
   "valeurs": {
-   "sv_IPI_C1": -0.03,
-   "acq_IPI_C1": 0.29,
-   "sv_IPI_C2": 3.01,
-   "acq_IPI_C2": 5.11,
-   "sv_IPI_C3": 1.45,
-   "acq_IPI_C3": 2.1,
-   "sv_IPI_C4": 1.04,
-   "acq_IPI_C4": 1.04,
-   "sv_IPI_C5": 0.4,
-   "acq_IPI_C5": -0.07,
-   "sv_IPI_DE": -2.21,
-   "acq_IPI_DE": -3.5,
-   "sv_IPI_F": 1.07,
-   "acq_IPI_F": 0.09,
+   "sv_IPI_C1": -0.06,
+   "acq_IPI_C1": 0.22,
+   "sv_IPI_C2": 3.86,
+   "acq_IPI_C2": 6.97,
+   "sv_IPI_C3": 1.8,
+   "acq_IPI_C3": 2.97,
+   "sv_IPI_C4": 0.07,
+   "acq_IPI_C4": -0.29,
+   "sv_IPI_C5": 0.41,
+   "acq_IPI_C5": -0.1,
+   "sv_IPI_DE": -2.28,
+   "acq_IPI_DE": -3.61,
+   "sv_IPI_F": 2.31,
+   "acq_IPI_F": 0.1,
    "sv_IPS_H": 0.92,
    "acq_IPS_H": 1.06,
    "sv_IPS_I": 1.53,
@@ -158,12 +158,12 @@
    "acq_IPS_J": -0.57,
    "sv_IPS_L": 0.66,
    "acq_IPS_L": 0.39,
-   "sv_IPS_MN": 0.73,
-   "acq_IPS_MN": 0.63,
+   "sv_IPS_MN": 0.76,
+   "acq_IPS_MN": 0.7,
    "sv_IPS_RS": 0.42,
    "acq_IPS_RS": -0.09,
-   "sv_CONSO": -0.83,
-   "acq_CONSO": -0.53,
+   "sv_CONSO": -0.18,
+   "acq_CONSO": -0.8,
    "sv_X_VOL": -0.36,
    "acq_X_VOL": -1.67,
    "sv_M_VOL": 0.76,
@@ -172,12 +172,12 @@
    "acq_X_VOLCZ": -0.7,
    "sv_M_VOLCZ": 2.03,
    "acq_M_VOLCZ": 0.34,
-   "sv_PROD": 0.63,
-   "sv_IND": 0.04,
-   "sv_SERV": 0.77,
-   "acq_PROD": 0.15,
-   "acq_IND": -0.27,
-   "acq_SERV": 0.36,
+   "sv_PROD": 0.77,
+   "sv_IND": -0.03,
+   "sv_SERV": 0.78,
+   "acq_PROD": 0.16,
+   "acq_IND": -0.33,
+   "acq_SERV": 0.38,
    "sv_X_MIX": 0.06,
    "acq_X_MIX": -1.18,
    "sv_M_MIX": 1.39,
@@ -185,17 +185,17 @@
    "TP": -1.7
   },
   "contrib": {
-   "PROD": -0.006,
-   "CONSO": -0.012,
-   "X": -0.005,
-   "M": -0.003,
+   "PROD": -0.008,
+   "CONSO": -0.018,
+   "X": -0.004,
+   "M": -0.004,
    "TP": 0.0
   },
   "mois": {
    "IND": 0,
    "SERV": 0,
    "CONSTR": 0,
-   "CONSO": 0,
+   "CONSO": 1,
    "X": 0,
    "M": 0,
    "TP": 0
