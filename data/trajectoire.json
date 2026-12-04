@@ -89,38 +89,40 @@
    "label": "aujourd'hui",
    "sub": "4 décembre",
    "date": "2026-12-04",
-   "pred": 0.219,
+   "pred": 0.239,
    "trio": 0.228,
-   "mih": 0.21,
+   "mih": 0.25,
    "base": 0.303,
    "blocks": {
-    "Enquêtes de confiance": -0.093,
-    "Production & consommation": -0.029,
+    "Enquêtes de confiance": -0.091,
+    "Production & consommation": -0.008,
     "Commerce extérieur": -0.008,
     "Finance & prix": 0.001,
-    "Élan du PIB passé": 0.045
+    "Élan du PIB passé": 0.042
    },
-   "news": [],
-   "delta": 0.002,
+   "news": [
+    "production industrielle (IPI) d'octobre"
+   ],
+   "delta": 0.022,
    "delta_blocks": {
-    "Enquêtes de confiance": 0.002,
-    "Production & consommation": -0.003,
+    "Enquêtes de confiance": 0.004,
+    "Production & consommation": 0.018,
     "Commerce extérieur": 0.001,
     "Finance & prix": -0.001,
-    "Élan du PIB passé": 0.002
+    "Élan du PIB passé": -0.001
    },
    "delta_modele": 0.0
   }
  ],
  "total": {
   "depart": 0.265,
-  "arrivee": 0.219,
+  "arrivee": 0.239,
   "blocs": {
-   "Enquêtes de confiance": -0.093,
-   "Production & consommation": 0.009,
+   "Enquêtes de confiance": -0.091,
+   "Production & consommation": 0.03,
    "Commerce extérieur": -0.021,
    "Finance & prix": 0.001,
-   "Élan du PIB passé": 0.058
+   "Élan du PIB passé": 0.055
   },
   "modele": 0.0
  }
