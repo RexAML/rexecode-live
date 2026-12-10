@@ -1,20 +1,20 @@
 {
- "T3": 0.239,
+ "T3": 0.271,
  "base": 0.303,
- "total": 0.239,
+ "total": 0.272,
  "shap": true,
  "blocks": [
   [
    "Enquêtes de confiance",
-   -0.091
+   -0.09
   ],
   [
    "Production & consommation",
-   -0.008
+   0.014
   ],
   [
    "Commerce extérieur",
-   -0.008
+   0.002
   ],
   [
    "Finance & prix",
@@ -28,41 +28,41 @@
  "models": {
   "Forêt aléatoire": {
    "base": 0.301,
-   "pred": 0.186,
+   "pred": 0.187,
    "blocks": [
     [
      "Enquêtes de confiance",
-     -0.112
+     -0.103
     ],
     [
      "Production & consommation",
-     -0.019
+     -0.021
     ],
     [
      "Commerce extérieur",
-     0.003
+     0.0
     ],
     [
      "Finance & prix",
-     0.006
+     0.004
     ],
     [
      "Élan du PIB passé",
-     0.006
+     0.005
     ]
    ]
   },
   "ElasticNet": {
    "base": 0.303,
-   "pred": 0.256,
+   "pred": 0.347,
    "blocks": [
     [
      "Enquêtes de confiance",
-     -0.048
+     -0.043
     ],
     [
      "Production & consommation",
-     0.0
+     0.086
     ],
     [
      "Commerce extérieur",
@@ -106,19 +106,19 @@
   },
   "Acquis durs": {
    "base": 0.303,
-   "pred": 0.25,
+   "pred": 0.283,
    "blocks": [
     [
      "Enquêtes de confiance",
-     -0.108
+     -0.112
     ],
     [
      "Production & consommation",
-     -0.009
+     0.007
     ],
     [
      "Commerce extérieur",
-     -0.017
+     0.003
     ],
     [
      "Finance & prix",
@@ -132,8 +132,8 @@
   }
  },
  "poids_mih": 0.5,
- "trio": 0.228,
- "mih": 0.25,
+ "trio": 0.259,
+ "mih": 0.283,
  "acquis": {
   "valeurs": {
    "sv_IPI_C1": -0.77,
@@ -182,13 +182,13 @@
    "acq_X_MIX": -1.18,
    "sv_M_MIX": 1.39,
    "acq_M_MIX": -0.19,
-   "TP": -1.7
+   "TP": -5.19
   },
   "contrib": {
-   "PROD": 0.013,
-   "CONSO": -0.018,
+   "PROD": 0.019,
+   "CONSO": -0.016,
    "X": -0.003,
-   "M": -0.005,
+   "M": 0.005,
    "TP": 0.0
   },
   "mois": {
@@ -198,7 +198,7 @@
    "CONSO": 1,
    "X": 0,
    "M": 0,
-   "TP": 0
+   "TP": 1
   }
  }
 }
