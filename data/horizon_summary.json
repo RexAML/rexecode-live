@@ -14,18 +14,18 @@
   "COMBI": 0.256
  },
  "forecast_T3_h0": {
-  "RandomForest": 0.187,
-  "ElasticNet": 0.347,
-  "MIDAS": 0.242,
-  "COMBI": 0.271,
-  "TRIO": 0.259,
-  "MIH": 0.283
+  "RandomForest": 0.205,
+  "ElasticNet": 0.287,
+  "MIDAS": 0.281,
+  "COMBI": 0.268,
+  "TRIO": 0.258,
+  "MIH": 0.279
  },
  "forecast_T4_h1": {
-  "RandomForest": 0.149,
-  "ElasticNet": 0.09,
+  "RandomForest": 0.156,
+  "ElasticNet": 0.088,
   "MIDAS": 0.271,
-  "COMBI": 0.17
+  "COMBI": 0.172
  },
  "rmse_periode": "2010-2026",
  "metriques_moments": {
@@ -195,56 +195,56 @@
  },
  "mih_coefs": [
   {
-   "var": "Acquis d'exportations",
-   "coef": 0.049,
+   "var": "Enquête : production (Banque de France), 2e mois",
+   "coef": 0.068,
    "sd": 0.021,
-   "dur": true
+   "dur": false
   },
   {
-   "var": "Acquis de consommation",
-   "coef": 0.047,
-   "sd": 0.021,
+   "var": "Acquis d'exportations",
+   "coef": 0.061,
+   "sd": 0.02,
    "dur": true
   },
   {
    "var": "PIB du trimestre précédent",
-   "coef": -0.048,
-   "sd": 0.024,
-   "dur": false
-  },
-  {
-   "var": "Acquis de production",
-   "coef": 0.031,
-   "sd": 0.021,
-   "dur": true
-  },
-  {
-   "var": "Enquête : production (Banque de France), 1er mois",
-   "coef": 0.029,
+   "coef": -0.067,
    "sd": 0.023,
    "dur": false
   },
   {
-   "var": "Enquête : activité des services (BdF), 1er mois",
-   "coef": 0.03,
+   "var": "Acquis de consommation",
+   "coef": 0.04,
+   "sd": 0.02,
+   "dur": true
+  },
+  {
+   "var": "Acquis de production",
+   "coef": 0.037,
+   "sd": 0.02,
+   "dur": true
+  },
+  {
+   "var": "Enquête : activité des services (BdF), 2e mois",
+   "coef": 0.036,
    "sd": 0.024,
    "dur": false
   },
   {
-   "var": "Enquête : climat des services, 2e mois",
-   "coef": 0.035,
-   "sd": 0.035,
+   "var": "Enquête : production (Banque de France), 1er mois",
+   "coef": 0.023,
+   "sd": 0.022,
    "dur": false
   },
   {
-   "var": "Enquête : confiance des ménages, 1er mois",
-   "coef": 0.027,
-   "sd": 0.031,
+   "var": "Enquête : climat des services, 2e mois",
+   "coef": 0.038,
+   "sd": 0.037,
    "dur": false
   }
  ],
  "version": "v3",
- "coupe_apprentissage_T3": "('J', 2, 10)",
+ "coupe_apprentissage_T3": "('J', 2, 17)",
  "rmse_h1_moments": {
   "C0": 0.256,
   "H1_M1": 0.261,
