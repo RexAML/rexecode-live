@@ -5,14 +5,14 @@
    "label": "fin septembre",
    "sub": "avant le trimestre",
    "date": "2026-09-30",
-   "pred": 0.268,
+   "pred": 0.267,
    "trio": 0.283,
-   "mih": 0.252,
+   "mih": 0.251,
    "base": 0.303,
    "blocks": {
     "Enquêtes de confiance": 0.0,
     "Production & consommation": -0.034,
-    "Commerce extérieur": 0.012,
+    "Commerce extérieur": 0.011,
     "Finance & prix": 0.0,
     "Élan du PIB passé": -0.013
    },
@@ -42,11 +42,11 @@
     "commerce extérieur (Douanes) d'août",
     "production des services (IPS) d'août"
    ],
-   "delta": -0.052,
+   "delta": -0.051,
    "delta_blocks": {
     "Enquêtes de confiance": -0.106,
     "Production & consommation": -0.003,
-    "Commerce extérieur": -0.01,
+    "Commerce extérieur": -0.009,
     "Finance & prix": -0.003,
     "Élan du PIB passé": 0.069
    },
@@ -56,13 +56,13 @@
    "label": "fin novembre",
    "sub": "2e mois",
    "date": "2026-11-30",
-   "pred": 0.212,
-   "trio": 0.227,
-   "mih": 0.197,
+   "pred": 0.214,
+   "trio": 0.228,
+   "mih": 0.199,
    "base": 0.303,
    "blocks": {
-    "Enquêtes de confiance": -0.102,
-    "Production & consommation": -0.025,
+    "Enquêtes de confiance": -0.101,
+    "Production & consommation": -0.026,
     "Commerce extérieur": -0.008,
     "Finance & prix": 0.002,
     "Élan du PIB passé": 0.043
@@ -75,10 +75,10 @@
     "commerce extérieur (Douanes) de septembre",
     "production des services (IPS) de septembre"
    ],
-   "delta": -0.004,
+   "delta": -0.002,
    "delta_blocks": {
-    "Enquêtes de confiance": 0.004,
-    "Production & consommation": 0.012,
+    "Enquêtes de confiance": 0.005,
+    "Production & consommation": 0.011,
     "Commerce extérieur": -0.01,
     "Finance & prix": 0.005,
     "Élan du PIB passé": -0.013
@@ -87,43 +87,46 @@
   },
   {
    "label": "aujourd'hui",
-   "sub": "17 décembre",
-   "date": "2026-12-17",
-   "pred": 0.268,
-   "trio": 0.258,
-   "mih": 0.279,
+   "sub": "24 décembre",
+   "date": "2026-12-24",
+   "pred": 0.338,
+   "trio": 0.332,
+   "mih": 0.344,
    "base": 0.303,
    "blocks": {
-    "Enquêtes de confiance": -0.082,
-    "Production & consommation": 0.011,
-    "Commerce extérieur": -0.021,
-    "Finance & prix": 0.0,
-    "Élan du PIB passé": 0.057
+    "Enquêtes de confiance": -0.021,
+    "Production & consommation": 0.012,
+    "Commerce extérieur": -0.008,
+    "Finance & prix": -0.0,
+    "Élan du PIB passé": 0.052
    },
    "news": [
+    "enquêtes de conjoncture INSEE de décembre",
+    "enquête Banque de France de novembre",
     "production industrielle (IPI) d'octobre",
-    "commerce extérieur (Douanes) d'octobre"
+    "commerce extérieur (Douanes) d'octobre",
+    "production des services (IPS) d'octobre"
    ],
-   "delta": 0.056,
+   "delta": 0.124,
    "delta_blocks": {
-    "Enquêtes de confiance": 0.02,
-    "Production & consommation": 0.036,
-    "Commerce extérieur": -0.013,
+    "Enquêtes de confiance": 0.08,
+    "Production & consommation": 0.038,
+    "Commerce extérieur": 0.0,
     "Finance & prix": -0.002,
-    "Élan du PIB passé": 0.014
+    "Élan du PIB passé": 0.009
    },
    "delta_modele": 0.0
   }
  ],
  "total": {
-  "depart": 0.268,
-  "arrivee": 0.268,
+  "depart": 0.267,
+  "arrivee": 0.338,
   "blocs": {
-   "Enquêtes de confiance": -0.082,
-   "Production & consommation": 0.045,
-   "Commerce extérieur": -0.033,
-   "Finance & prix": 0.0,
-   "Élan du PIB passé": 0.07
+   "Enquêtes de confiance": -0.021,
+   "Production & consommation": 0.046,
+   "Commerce extérieur": -0.019,
+   "Finance & prix": -0.0,
+   "Élan du PIB passé": 0.065
   },
   "modele": 0.0
  }
