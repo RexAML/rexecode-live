@@ -102,6 +102,7 @@ MODELS_RMSE = [("Forêt aléatoire", _rm("RandomForest", 0.211)), ("ElasticNet",
 PERIODE = hs.get("rmse_periode", "2010-2026")
 MOM = hs.get("metriques_moments", {})
 COEFS = hs.get("mih_coefs", [])
+VOLET = loadjson("volet_chocs.json", {})   # chocs ponctuels, EN OBSERVATION : hors du chiffre publié (volet_chocs.py)
 TRAJ = loadjson("trajectoire.json", {})
 # track record vs 1ère estimation INSEE (2002-2025)
 BIAS, MAE_CUR, MAE_NEXT = 0.06, 0.24, 0.57
@@ -736,6 +737,29 @@ def hard_html():
     return '<div class="hard">' + "".join(out) + '</div>' if out else ""
 
 
+def volet_html():
+    """Volet « chocs ponctuels », en observation : affiché à part, jamais ajouté au chiffre publié."""
+    if not VOLET.get("lignes") or VOLET.get("trimestre") != ET.get("T") or VOLET.get("date") != ET.get("date"):
+        return ""
+    pt = lambda v: "0,00" if abs(v) < 0.005 else frn(v)
+    def ligne(l):
+        a, compte = l["ajustement"], l["statut"] == "compte"
+        col = "var(--teal)" if a > 0.0005 else ("var(--orange)" if a < -0.0005 else "var(--soft)")
+        val = f'{pt(a)}<span> pt</span>' if compte else '0,00<span> pt</span>'
+        d = "/".join(reversed(l["date_source"].split("-")))
+        return (f'<div class="hd"><div class="hl">{l["choc"]}</div><div class="hs">{l["enonce"]}</div>'
+                f'<div class="hv" style="color:{col}">{val}</div>'
+                f'<div class="hx">{"moitié de l’effet estimé sur le PIB" if compte else "non compté : " + (l.get("motif") or "suivi seulement")}</div>'
+                f'<div class="hm">{l["source"]}, {d}</div></div>')
+    return (f'<div class="card" style="margin-bottom:22px"><h3>Chocs ponctuels : un volet en observation</h3>'
+            f'<div class="ph">Récoltes, énergie, livraisons d’avions ou de navires : ce que les enquêtes captent mal. '
+            f'Ces ajustements ne sont pas inclus dans le chiffre publié</div>'
+            f'<div class="hard">{"".join(ligne(l) for l in VOLET["lignes"])}</div>'
+            f'<div class="note"><b>Total du volet : {pt(VOLET["total"])} pt</b>, soit {frn(VOLET["avec_volet"])} % avec le volet contre {frn(VOLET["modele"])} % publié. '
+            f'Seuls comptent les chocs chiffrés par l’Insee ou la Banque de France avant la publication du PIB, que nous convertissons en points de PIB avec le poids de la branche ; nous en retenons la moitié, dans la limite de ±{comma(VOLET["plafond"])} point. '
+            f'Le volet est testé sur huit trimestres ({VOLET["trimestres_observes"].replace("Q", " T")}) avant toute décision de l’intégrer.</div></div>')
+
+
 def drivers_html():
     pal = [C["blue"], C["navy"], C["teal"], C["brass"], "#6FA8CF", C["orange"], C["faint"]]
     mx = max(v for _, v in DRIVERS) or 1
@@ -964,6 +988,7 @@ def page_prevision():
    <div class="note">{cnote}</div></div>
  {moves_sec}
  {hard_card}
+ {volet_html()}
  <div class="g2">
   <div class="card"><h3>La prévision de chaque trimestre, avec son incertitude</h3><div class="ph">Comment l'estimation évolue au fil des mois, et sa marge d'erreur</div>
     {svg_fan()}
@@ -1026,7 +1051,7 @@ def page_methode():
  <div class="acq">
    <div class="s"><div class="mo">Début du trimestre</div><div class="fill"><span style="width:12%"></span></div><p>Presque tout reste à prévoir : seules les enquêtes de confiance sont disponibles. La marge d'incertitude est à son maximum.</p></div>
    <div class="s"><div class="mo">Après 1 mois</div><div class="fill"><span style="width:42%"></span></div><p>Les enquêtes du 1er mois sont connues et les premières données « dures » arrivent (consommation de biens). L'estimation se précise.</p></div>
-   <div class="s"><div class="mo">Fin du trimestre</div><div class="fill"><span style="width:78%"></span></div><p>Production, consommation et commerce extérieur des premiers mois sont publiés. Leurs <b>acquis</b> entrent alors directement dans les modèles, et la marge d'incertitude est à son plus bas.</p></div>
+   <div class="s"><div class="mo">Fin du trimestre</div><div class="fill"><span style="width:78%"></span></div><p>Production, consommation et commerce extérieur des premiers mois sont publiés. Leurs <b>acquis</b> entrent directement dans les modèles dès le début du 3e mois, et la marge d'incertitude est à son plus bas.</p></div>
  </div>
  <div class="note" style="margin:12px 2px 0">Schéma de principe : les proportions illustrent l'idée, la part réellement acquise dépend des publications de chaque trimestre.</div>
 

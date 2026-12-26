@@ -1,0 +1,59 @@
+{
+ "trimestre": "2026Q4",
+ "lignes": [
+  {
+   "choc": "Rebond agricole après la canicule",
+   "type": "agriculture",
+   "source": "Insee, Note de conjoncture",
+   "date_source": "2026-12-16",
+   "url": "https://www.insee.fr/fr/statistiques/9204521",
+   "enonce": "valeur ajoutée agricole : +2,4 % au T4",
+   "statut": "compte",
+   "motif": "",
+   "ajustement": 0.017
+  },
+  {
+   "choc": "Production d'électricité en baisse (sécheresse)",
+   "type": "énergie",
+   "source": "Insee, Note de conjoncture",
+   "date_source": "2026-12-16",
+   "url": "https://www.insee.fr/fr/statistiques/9204521",
+   "enonce": "valeur ajoutée de l'énergie : −1,6 % au T4",
+   "statut": "compte",
+   "motif": "",
+   "ajustement": -0.0205
+  },
+  {
+   "choc": "Production aéronautique",
+   "type": "matériels de transport",
+   "source": "Insee, Note de conjoncture",
+   "date_source": "2026-12-16",
+   "url": "https://www.insee.fr/fr/statistiques/9204521",
+   "enonce": "valeur ajoutée des matériels de transport : +5,3 % au T4",
+   "statut": "suivi",
+   "motif": "déjà dans la production industrielle que lit le modèle",
+   "ajustement": 0.0
+  },
+  {
+   "choc": "Livraisons d'Airbus, d'une frégate et d'un paquebot",
+   "type": "livraisons",
+   "source": "Insee, Note de conjoncture",
+   "date_source": "2026-12-16",
+   "url": "https://www.insee.fr/fr/statistiques/9204521",
+   "enonce": "commerce extérieur : +0,9 pt ; stocks : −0,7 pt",
+   "statut": "suivi",
+   "motif": "effet net sur le PIB non chiffré",
+   "ajustement": 0.0
+  }
+ ],
+ "total_brut": -0.0035,
+ "total": -0.0035,
+ "saisi": true,
+ "date": "2026-12-26",
+ "modele": 0.293,
+ "avec_volet": 0.2895,
+ "trimestres_observes": "2026Q4 à 2028Q3",
+ "part": 0.5,
+ "plafond": 0.15,
+ "a_completer": false
+}

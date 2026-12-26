@@ -1,72 +1,72 @@
 {
- "T3": 0.338,
+ "T3": 0.293,
  "base": 0.303,
- "total": 0.338,
+ "total": 0.293,
  "shap": true,
  "blocks": [
   [
    "Enquêtes de confiance",
-   -0.021
+   -0.023
   ],
   [
    "Production & consommation",
-   0.012
+   -0.016
   ],
   [
    "Commerce extérieur",
-   -0.008
+   -0.021
   ],
   [
    "Finance & prix",
-   -0.0
+   -0.001
   ],
   [
    "Élan du PIB passé",
-   0.052
+   0.051
   ]
  ],
  "models": {
   "Forêt aléatoire": {
    "base": 0.301,
-   "pred": 0.272,
+   "pred": 0.262,
    "blocks": [
     [
      "Enquêtes de confiance",
-     0.004
+     0.003
     ],
     [
      "Production & consommation",
-     -0.028
+     -0.024
     ],
     [
      "Commerce extérieur",
-     -0.004
+     -0.015
     ],
     [
      "Finance & prix",
-     -0.002
+     -0.004
     ],
     [
      "Élan du PIB passé",
-     0.001
+     0.002
     ]
    ]
   },
   "ElasticNet": {
    "base": 0.303,
-   "pred": 0.363,
+   "pred": 0.279,
    "blocks": [
     [
      "Enquêtes de confiance",
-     -0.015
+     -0.028
     ],
     [
      "Production & consommation",
-     0.074
+     0.019
     ],
     [
      "Commerce extérieur",
-     0.0
+     -0.015
     ],
     [
      "Finance & prix",
@@ -80,19 +80,19 @@
   },
   "MIDAS": {
    "base": 0.303,
-   "pred": 0.361,
+   "pred": 0.191,
    "blocks": [
     [
      "Enquêtes de confiance",
-     0.058
+     0.061
     ],
     [
      "Production & consommation",
-     0.0
+     -0.113
     ],
     [
      "Commerce extérieur",
-     0.0
+     -0.059
     ],
     [
      "Finance & prix",
@@ -106,7 +106,7 @@
   },
   "Acquis durs": {
    "base": 0.303,
-   "pred": 0.344,
+   "pred": 0.341,
    "blocks": [
     [
      "Enquêtes de confiance",
@@ -114,11 +114,11 @@
     ],
     [
      "Production & consommation",
-     0.009
+     0.007
     ],
     [
      "Commerce extérieur",
-     -0.014
+     -0.013
     ],
     [
      "Finance & prix",
@@ -126,14 +126,14 @@
     ],
     [
      "Élan du PIB passé",
-     0.103
+     0.102
     ]
    ]
   }
  },
  "poids_mih": 0.5,
- "trio": 0.332,
- "mih": 0.344,
+ "trio": 0.244,
+ "mih": 0.341,
  "acquis": {
   "valeurs": {
    "sv_IPI_C1": -0.57,
@@ -185,11 +185,11 @@
    "TP": -5.19
   },
   "contrib": {
-   "PROD": 0.018,
-   "CONSO": -0.013,
-   "X": -0.01,
-   "M": 0.004,
-   "TP": 0.0
+   "PROD": 0.016,
+   "CONSO": -0.021,
+   "X": -0.019,
+   "M": -0.002,
+   "TP": -0.019
   },
   "mois": {
    "IND": 1,
